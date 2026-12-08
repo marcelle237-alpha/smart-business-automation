@@ -56,10 +56,10 @@ Add screenshots to the `screenshots/` directory.
 
 Suggested images:
 
-- `workflow-overview.png` – Complete n8n workflow
-- `registration-form.png` – Customer registration form
-- `database.png` – PostgreSQL customer table
-- `dashboard.png` – Streamlit analytics dashboard
+- `workflow-overview.jpeg` – Complete n8n workflow
+- `registration-form.jpeg` – Customer registration form
+- `database.jpeg` – PostgreSQL customer table
+- `dashboard.jpeg` – Streamlit analytics dashboard
 
 ## Potential Enterprise Applications
 
