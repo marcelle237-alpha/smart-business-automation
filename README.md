@@ -2,6 +2,13 @@
 
 An automation project built with **n8n, PostgreSQL, Python and Streamlit** to demonstrate how customer registration, database management and email notifications can be automated.
 
+## Project Screenshots
+
+- [Workflow Overview](screenshots/01-workflow-overview.png)
+- [Customer Registration Form](screenshots/02-registration-form.png)
+- [PostgreSQL Database](screenshots/03-database.png)
+- [Analytics Dashboard](screenshots/04-dashboard.png)
+
 ## Project Overview
 
 This project demonstrates how business processes can be connected through workflow automation.
