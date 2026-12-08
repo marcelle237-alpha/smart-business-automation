@@ -1,0 +1,502 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Smart Customer Registration",
+        "formDescription": "Register a new customer in our business management system.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Company Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Contact Person",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Contact Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Required Service",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Occupational Safety"
+                  },
+                  {
+                    "option": "Occupational Health"
+                  },
+                  {
+                    "option": "Fire Protection"
+                  },
+                  {
+                    "option": "Others"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        -1024,
+        -592
+      ],
+      "id": "6bdbc907-fcbf-420e-839e-5b3612b1c2b6",
+      "name": "On form submission",
+      "webhookId": "3e1c0def-4024-44ca-b71b-582dee7706d5"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b31146af-bcec-4833-90d1-4bb6b3ffb880",
+              "leftValue": "={{ $json['Contact Email'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -864,
+        -560
+      ],
+      "id": "5666130f-0821-4e92-a313-51cc8d692763",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3d55246f-9a82-4209-887c-2edacf36d19a",
+              "name": "company_name",
+              "value": "={{ $json['Company Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "a386492e-caf2-47db-958f-0f1d699c9741",
+              "name": "contact_name",
+              "value": "={{ $json['Contact Person'] }}",
+              "type": "string"
+            },
+            {
+              "id": "719cc94a-c635-4505-bd76-c434d2f69e8a",
+              "name": "contact_email",
+              "value": "={{ $json['Contact Email'] }}",
+              "type": "string"
+            },
+            {
+              "id": "7b636cd8-d2b6-42c1-b8ab-8d8ff1f51d1b",
+              "name": "service",
+              "value": "={{ $json['Required Service'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -720,
+        -464
+      ],
+      "id": "1068fab0-8528-4202-87fe-7483ab120a2c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "customers",
+          "mode": "list",
+          "cachedResultName": "customers"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "company_name": "={{ $json.company_name }}",
+            "contact_name": "={{ $json.contact_name }}",
+            "contact_email": "={{ $json.contact_email }}",
+            "service": "={{ $json.service }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "company_name",
+              "displayName": "company_name",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact_name",
+              "displayName": "contact_name",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact_email",
+              "displayName": "contact_email",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "service",
+              "displayName": "service",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [
+        -544,
+        -352
+      ],
+      "id": "35328b04-821d-4a25-8983-5862993ca530",
+      "name": "Insert rows in a table",
+      "credentials": {
+        "postgres": {
+          "id": "1N8WPbgOJECcAaLf",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        -960,
+        64
+      ],
+      "id": "5a748655-1d10-4998-a44f-809bc0b1c2fb",
+      "name": "Send a message",
+      "webhookId": "f855b199-4ada-46dd-a01c-23995d5efbc3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f04bcec3-b71b-4d4a-a605-0adf0778ffb8",
+              "name": "recipient",
+              "value": "=",
+              "type": "string"
+            },
+            {
+              "id": "e04cf4f7-f2b1-492d-80f8-9872bcba183f",
+              "name": "=subject",
+              "value": "={{ $('Employee Directory'). first().json.employee_1 + ', ' + $('Employee Directory'). first().json.employee_2 }}",
+              "type": "string"
+            },
+            {
+              "id": "61d862b2-0404-4b4d-8176-ffdbe38e26f9",
+              "name": "Company",
+              "value": "={{ $('Edit Fields').item.json.company_name }}",
+              "type": "string"
+            },
+            {
+              "id": "7d8f3385-6e55-4c60-8f52-bb1eed2661b5",
+              "name": "message",
+              "value": "=A new customer has registered. Company: {{ $('Edit Fields').item.json.company_name }}",
+              "type": "string"
+            },
+            {
+              "id": "6215f019-0aec-41ca-a727-689847bc6f44",
+              "name": "email_preview",
+              "value": "={{ 'TO: ' + $json.recipient + '\\nSUBJECT: ' + $json.subject + '\\n\\n' + $json.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -592,
+        144
+      ],
+      "id": "2cea5909-66ce-4589-a333-e836503a8b5e",
+      "name": "Prepare Employee Notification"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4cd7b390-9b51-43f0-bd1a-e50f9d653783",
+              "name": "employee_1",
+              "value": "employee1@example.com",
+              "type": "string"
+            },
+            {
+              "id": "aaacfb01-a73f-4039-9487-a2f0fcff2af2",
+              "name": "employee_2",
+              "value": "employee2@example.com",
+              "type": "string"
+            },
+            {
+              "id": "33c524cf-3cf4-46c4-bcdf-3942ed239bc5",
+              "name": "department",
+              "value": "Customer Management",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -304,
+        -192
+      ],
+      "id": "7e7fc52e-3988-45f6-bf0b-5699675f74c6",
+      "name": "Employee Directory"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      recipient: \"myemail@gmail.com\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -64,
+        -320
+      ],
+      "id": "e45c0a48-1e46-436c-b524-3d6bb271ee01",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fc636dec-d895-47ca-96ad-4472a8721246",
+              "name": "recipient",
+              "value": "={{ $json.recipient }}",
+              "type": "string"
+            },
+            {
+              "id": "a891348c-f934-459d-9d94-803bd38a1c54",
+              "name": "subject",
+              "value": "New Customer Registration",
+              "type": "string"
+            },
+            {
+              "id": "faaba188-64b6-4d53-b253-69a96bd62a97",
+              "name": "message",
+              "value": "={{\n  'A new customer has registered. \\n\\n' +\n'Company: ' + $('Edit Fields'). first().json.company_name + '\\n' +\n  'Contact: ' + $('Edit Fields'). first().json.contact_name + '\\n' +\n  'Email: ' + $('Edit Fields'). first().json.contact_email + '\\n' +\n  'Service: ' + $('Edit Fields'). first(). json.service\n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        128,
+        -416
+      ],
+      "id": "d53a4df4-94c5-4b5e-90e9-1232bad80f98",
+      "name": "Create Individual Notification"
+    },
+    {
+      "parameters": {
+        "fromEmail": "your_email_here@example.com",
+        "toEmail": "={{ $json.recipient }}",
+        "subject": "New Customer Registration",
+        "html": "=<h2>New Customer Registration</h2>\n\n<p>A new customer has registered in the system.</p>\n\n<p><strong>Company:</strong> {{ $('Edit Fields').first().json.company_name }}</p>\n\n<p><strong>Contact:</strong> {{ $('Edit Fields').first().json.contact_name }}</p>\n\n<p><strong>Email:</strong> {{ $('Edit Fields').first().json.contact_email }}</p>\n\n<p><strong>Service:</strong> {{ $('Edit Fields').first().json.service }}</p>\n\n<hr>\n<p><small>Smart Business Automation System</small></p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        336,
+        -448
+      ],
+      "id": "52213bfc-718e-47c2-9485-c48d41a0e4de",
+      "name": "Send an Email",
+      "webhookId": "773b32a9-d91d-4ba9-a4e8-0b158b1b21ca",
+      "credentials": {
+        "smtp": {
+          "id": "Uwrt74zDi7Wsapvy",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Insert rows in a table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert rows in a table": {
+      "main": [
+        [
+          {
+            "node": "Employee Directory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Employee Notification": {
+      "main": [
+        []
+      ]
+    },
+    "Employee Directory": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Create Individual Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Individual Notification": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "70c28349-5300-428e-9af9-e578dde116eb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "622219f8db5735d7851cb0461fad9488ae51a58f5649379cc751768831bb2aa0"
+  },
+  "nodeGroups": [],
+  "id": "TNnYO1YzUiCXxiiW",
+  "tags": []
+}
