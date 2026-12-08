@@ -4,10 +4,10 @@ An automation project built with **n8n, PostgreSQL, Python and Streamlit** to de
 
 ## Project Screenshots
 
-- [Workflow Overview](screenshots/01-workflow-overview.png)
-- [Customer Registration Form](screenshots/02-registration-form.png)
-- [PostgreSQL Database](screenshots/03-database.png)
-- [Analytics Dashboard](screenshots/04-dashboard.png)
+- [Workflow Overview](screenshots/01-workflow-overview.jpeg)
+- [Customer Registration Form](screenshots/02-registration-form.jpeg)
+- [PostgreSQL Database](screenshots/03-database.jpeg)
+- [Analytics Dashboard](screenshots/04-dashboard.jpeg)
 
 ## Project Overview
 
